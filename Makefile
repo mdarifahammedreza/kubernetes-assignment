@@ -6,7 +6,7 @@
 # Name of the kind cluster (must match `name:` in kind/cluster.yaml).
 CLUSTER ?= deploy-demo
 # Namespace that holds the whole demo.
-NS ?= color-demos
+NS ?= color-demo
 # kind version installed by `make kind-install` (the version this repo was tested with).
 KIND_VERSION ?= v0.33.0
 # kubectl always talks to OUR cluster and namespace, whatever your current context is.
@@ -132,7 +132,7 @@ canary-start: reset ## CANARY: stable v1 x9, no canary yet
 
 canary-deploy: ## add 1 canary pod (≈10%): make canary-deploy TO=v2 (or TO=v3 for a bad one)
 	$(KUBECTL) apply -f $(STRAT)/canary/deployment-canary.yaml
-	$(KUBECTL) set image deploy/color-backend-canary app=color-backend:$(TO)
+	$(KUBECTL) set image deploy/color-backend-canary canary=color-backend:$(TO)
 	$(KUBECTL) scale deploy/color-backend-stable --replicas=9
 	$(KUBECTL) scale deploy/color-backend-canary --replicas=1
 	$(KUBECTL) rollout status deploy/color-backend-canary --timeout=180s

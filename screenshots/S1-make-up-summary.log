@@ -1,0 +1,3 @@
+deployment "color-dashboard" successfully rolled out
+Dashboard ready → http://localhost:30080
+make: Leaving directory '/home/tamim/kubernetes-assignment'

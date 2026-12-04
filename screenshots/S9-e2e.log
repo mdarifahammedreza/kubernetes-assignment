@@ -1,0 +1,42 @@
+make: Entering directory '/home/tamim/kubernetes-assignment'
+bash scripts/e2e.sh
+
+[1;34m==> Recreate: v1 → v2 should cause downtime[0m
+    [32m✔ 100% of traffic on v1[0m
+    [32m✔ requests failed while no pod was ready[0m
+    [32m✔ v1 and v2 pods were never ready at the same time[0m
+
+[1;34m==> Rolling update: v1 → v2 without errors, both versions serve during the rollout[0m
+    [32m✔ 100% of traffic on v1[0m
+    [32m✔ v1 and v2 served at the same time[0m
+    [32m✔ no failed requests[0m
+
+[1;34m==> Rolling update to a BAD version (v3): readiness passes, errors reach users[0m
+    [32m✔ v3 serves all traffic and returns errors[0m
+Warning: resource deployments/color-backend was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    [32m✔ undo brings v2 back[0m
+
+[1;34m==> Rolling update to a NEVER-READY version (v4): rollout gets stuck, users unaffected[0m
+    [32m✔ a v4 pod exists but never becomes ready[0m
+    [32m✔ rollout to v4 failed as expected[0m
+    [32m✔ still 100% v2 while v4 is stuck[0m
+Warning: resource deployments/color-backend was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    [32m✔ v4 pod removed after undo[0m
+
+[1;34m==> Blue/Green: green waits idle, switch is instant, rollback is instant[0m
+    [32m✔ blue (v1) serves everything[0m
+    [32m✔ green (v2) ready but idle[0m
+    [32m✔ switch: v2 serves everything within 30s[0m
+    [32m✔ rollback: v1 serves everything within 30s[0m
+
+[1;34m==> Canary: small share first, bad canary visible, abort, promote[0m
+    [32m✔ stable v1 x9 serves everything[0m
+    [32m✔ canary v2 gets a small share (1 of 10 pods)[0m
+    [32m✔ canary v2 gets about half[0m
+    [32m✔ abort: back to 100% v1[0m
+    [32m✔ bad canary v3 shows errors[0m
+    [32m✔ abort: back to 100% v1[0m
+    [32m✔ promote: 100% v2, no v1 left[0m
+
+[1;34m==> ALL STRATEGIES PASSED[0m
+make: Leaving directory '/home/tamim/kubernetes-assignment'

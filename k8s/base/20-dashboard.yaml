@@ -26,7 +26,7 @@ spec:                                       # desired state
           imagePullPolicy: IfNotPresent     # use the image kind already has; never pull from the internet
           ports:                            # ports the container listens on
             - name: http                    # a name we can refer to instead of the number
-              containerPort: 8080           # the Go server listens here
+              containerPort: 8081           # the Go server listens here
           env:                              # environment variables → dashboard settings
             - name: NAMESPACE               # which namespace to watch...
               valueFrom:                    # ...taken from the pod itself (Downward API)
@@ -35,7 +35,7 @@ spec:                                       # desired state
             - name: POD_SELECTOR            # which pods are "backend boxes"
               value: app=color-backend      # every strategy labels its pods with this
             - name: TARGET_URL              # where the traffic prober sends requests
-              value: http://color-backend:8080/api/color  # the Service named color-backend (DNS name)
+              value: http://color-backend/api/color  # use the Service's port 80
             - name: BACKEND_PORT            # port used to talk to each pod IP directly
               value: "8080"                 # quoted: env values must be strings
             - name: PROBE_RPS               # requests per second sent through the Service

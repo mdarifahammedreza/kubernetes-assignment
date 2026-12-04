@@ -1,0 +1,25 @@
+    ✔ 100% of traffic on v1
+    ✔ requests failed while no pod was ready
+    ✔ v1 and v2 pods were never ready at the same time
+    ✔ 100% of traffic on v1
+    ✔ v1 and v2 served at the same time
+    ✔ no failed requests
+    ✔ v3 serves all traffic and returns errors
+    ✔ undo brings v2 back
+    ✔ a v4 pod exists but never becomes ready
+    ✔ rollout to v4 failed as expected
+    ✔ still 100% v2 while v4 is stuck
+    ✔ v4 pod removed after undo
+    ✔ blue (v1) serves everything
+    ✔ green (v2) ready but idle
+    ✔ switch: v2 serves everything within 30s
+    ✔ rollback: v1 serves everything within 30s
+    ✔ stable v1 x9 serves everything
+    ✔ canary v2 gets a small share (1 of 10 pods)
+    ✔ canary v2 gets about half
+    ✔ abort: back to 100% v1
+    ✔ bad canary v3 shows errors
+    ✔ abort: back to 100% v1
+    ✔ promote: 100% v2, no v1 left
+==> ALL STRATEGIES PASSED
+make: Leaving directory '/home/tamim/kubernetes-assignment'
