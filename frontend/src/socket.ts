@@ -1,8 +1,9 @@
 import type { Snapshot } from './types';
 
 // Build the WebSocket URL from the page URL, so it works on localhost, a NodePort, or behind an ALB.
-export function wsUrl(loc: Pick<Location, 'protocol' | 'hostname'>): string {
-  return `${loc.protocol === 'https:' ? 'wss' : 'ws'}://${loc.hostname}/ws`;
+export function wsUrl(loc: Pick<Location, 'protocol' | 'hostname' | 'port'>): string {
+  const port = loc.port ? `:${loc.port}` : '';
+  return `${loc.protocol === 'https:' ? 'wss' : 'ws'}://${loc.hostname}${port}/ws`;
 }
 
 // Connect and keep reconnecting (0.5 s, 1 s, 2 s … max 5 s) if the dashboard restarts.

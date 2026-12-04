@@ -1,0 +1,5 @@
+NAME                                   READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/color-dashboard-64686d99fb-df266   1/1     Running   0          10s   10.244.1.77   deploy-demo-worker   <none>           <none>
+
+NAME                      TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/color-dashboard   NodePort   10.96.113.158   <none>        80:30080/TCP   35m   app=color-dashboard

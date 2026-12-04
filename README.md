@@ -31,42 +31,43 @@ This project is a live dashboard for Kubernetes deployment strategies. Every col
 
 | # | Screenshot | What it must show |
 |---|---|---|
-| S1 | `make up` | finishes with `Dashboard ready → http://localhost:30080` |
-| S2 | `kubectl get pods,svc -n color-demo` | the dashboard pod `Running` and `1/1` ready |
-| S3 | Dashboard, Recreate | during `make upgrade TO=v2`: a gap with "unreachable" traffic, then v2 only |
-| S4 | Dashboard, Rolling Update | during `make upgrade TO=v2`: royalblue **and** mediumseagreen boxes serving at the same time, no errors |
-| S5 | Dashboard, Rolling Update with v4 | `make upgrade TO=v4`: the purple pod never becomes ready and v1 keeps serving (then `make undo`) |
-| S6 | Dashboard, Blue/Green | after `make bg-deploy-green`: green pods ready but "no traffic"; then after `make bg-switch`: 100% green |
-| S7 | Dashboard, Canary | `make canary-deploy TO=v2`: about 10% of traffic on v2; then `make canary-30`: about 30% |
-| S8 | Dashboard, bad canary | `make canary-deploy TO=v3`: red ring on the orange pod, errors in the traffic bar; then `make canary-abort` |
-| S9 | `make e2e` | the terminal ends with `ALL STRATEGIES PASSED` |
+| S1 | [`make up`](screenshots/S1-make-up.png) ([raw output](screenshots/S1-make-up.log)) | finishes with `Dashboard ready → http://localhost:30080` |
+| S2 | [`kubectl get pods,svc`](screenshots/S2-pods-services.png) ([raw output](screenshots/S2-pods-services.log)) | the dashboard pod `Running` and `1/1` ready |
+| S3 | Dashboard, Recreate ([gap](screenshots/S3-recreate-gap.png), [v2 only](screenshots/S3-recreate-v2.png)) | during `make upgrade TO=v2`: a gap with "unreachable" traffic, then v2 only |
+| S4 | Dashboard, Rolling Update ([overlap](screenshots/S4-rolling-overlap.png)) | during `make upgrade TO=v2`: royalblue **and** mediumseagreen boxes serving at the same time, no errors |
+| S5 | Dashboard, Rolling Update with v4 ([stuck v4](screenshots/S5-v4-stuck.png)) | `make upgrade TO=v4`: the purple pod never becomes ready and v1 keeps serving (then `make undo`) |
+| S6 | Dashboard, Blue/Green ([green idle](screenshots/S6-blue-green-idle.png), [switched](screenshots/S6-blue-green-switched.png)) | after `make bg-deploy-green`: green pods ready but "no traffic"; then after `make bg-switch`: 100% green |
+| S7 | Dashboard, Canary ([~10%](screenshots/S7-canary-10.png), [~30%](screenshots/S7-canary-30.png)) | `make canary-deploy TO=v2`: about 10% of traffic on v2; then `make canary-30`: about 30% |
+| S8 | Dashboard, bad canary ([errors](screenshots/S8-bad-canary.png)) | `make canary-deploy TO=v3`: red ring on the orange pod, errors in the traffic bar; then `make canary-abort` |
+| S9 | [`make e2e`](screenshots/S9-e2e.png) ([raw output](screenshots/S9-e2e.log)) | the terminal ends with `ALL STRATEGIES PASSED` |
 
 The connection badge at the top of the dashboard must say **live** in every dashboard screenshot.
+For terminal evidence, the PNGs capture the command output; the corresponding raw logs are linked above.
 
-### Solution table (copy this into your README and fill it in)
-Number the problems in the order **you** found them.
+### Solution table
+Problems are numbered in the order **I** found them.
 
 | Problem # | File | Line(s) | What was wrong | How I fixed it | How I found it (command / symptom) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
-| 7 | | | | | |
-| 8 | | | | | |
-| 9 | | | | | |
-| 10 | | | | | |
-| 11 | | | | | |
-| 12 | | | | | |
-| 13 | | | | | |
-| 14 | | | | | |
-| 15 | | | | | |
-| 16 | | | | | |
-| 17 | | | | | |
-| 18 | | | | | |
-| 19 | | | | | |
+| 1 | `Makefile` | 9 | The make targets defaulted to `color-demos`, but the manifests and dashboard use `color-demo`. | Set `NS` to `color-demo` so applies, waits, and queries use the same namespace. | `make up` failed with a manifest/namespace mismatch. |
+| 2 | `backend/Dockerfile` | 31 | The binary was copied to `/app/color-backend` but the entrypoint tried to execute `/color-backend`. | Point the entrypoint at `/app/color-backend`. | `docker run --rm color-backend:v1` failed: `stat /color-backend: no such file or directory`. |
+| 3 | `kind/cluster.yaml` | 12 | kind forwarded NodePort `30008`, while the dashboard Service uses `30080`. | Map container port `30080` to host port `30080`. | Compared the kind mapping with `nodePort: 30080`; the ports must match for localhost access. |
+| 4 | `k8s/base/10-dashboard-rbac.yaml` | 33 | The RoleBinding referenced `pods-reader`, but the Role is named `pod-reader`. | Point `roleRef.name` to the existing `pod-reader` Role. | RBAC inspection showed the reference name did not match the Role resource. |
+| 5 | `k8s/base/10-dashboard-rbac.yaml` | 19 | The dashboard could list pods but could not watch them, as required by the informer. | Add the read-only `watch` verb. | The architecture requires a pod watch; verified the service account with `kubectl auth can-i watch pods -n color-demo`. |
+| 6 | `dashboard/Dockerfile` | 26 | The image copied only Vite's `assets/` directory, omitting `index.html`. | Copy the complete `/web/build` directory to `/static`. | The Vite build produced `/web/build/index.html`, but the Docker copy omitted it. |
+| 7 | `dashboard/Dockerfile` | 27 | `STATIC_DIR` pointed to `/web`, not the directory containing the copied frontend. | Set `STATIC_DIR=/static`. | Compared the runtime directory with the Dockerfile copy destination. |
+| 8 | `backend/Dockerfile` | 23 | The image exported `COLOUR`, while the backend reads `COLOR`, so configured versions fell back to the default color. | Export the `COLOR` environment variable from the build argument. | Compared Docker build-arg wiring with `backend/config.go` and the API's `color` response. |
+| 9 | `backend/config.go` | 24 | The backend defaulted to port `8000`, while the image and Kubernetes probes/services use `8080`. | Make `8080` the default port. | Compared the backend fallback with `EXPOSE` and `containerPort` values. |
+| 10 | `backend/app.go` | 49 | The error branch was taken for random values above the configured rate, making a 30% failure rate produce roughly 70% errors. | Return an error when the random value is below `ErrorRate`. | Compared the probability condition with the intended v3 30% failure behavior; verified the bad-canary error count. |
+| 11 | `k8s/base/20-dashboard.yaml` | 29 | The dashboard container port was `8080`, but the Go server listens on `8081`. | Set the declared HTTP container port to `8081`. | Compared the deployment port with the server's `LISTEN=:8081` setting. |
+| 12 | `k8s/base/20-dashboard.yaml` | 38 | The traffic probe targeted Service port `8080`; `color-backend` exposes Service port `80`. | Use the Service's default port in `TARGET_URL`. | `kubectl get svc` showed `color-backend` serves `80/TCP`, not `8080`. |
+| 13 | `frontend/src/socket.ts` | 4–6 | The WebSocket URL dropped the page's port, so a NodePort page tried connecting to `/ws` on the default port. | Preserve `Location.port` when building the WebSocket URL. | Browser Network/Console showed the WebSocket endpoint did not use the dashboard NodePort. |
+| 14 | `frontend/src/group.ts` | 17, 21 | Pod groups were keyed by pod name instead of version, splitting each version into separate groups. | Use `p.version` for both map lookup and insertion. | Compared the snapshot's six v1 pods with the intended single v1 group in the dashboard. |
+| 15 | `dashboard/main.go` | 52–55 | The lazy pod lister was created after `factory.Start`, so the pod informer was never registered or synced. | Create the lister before starting and syncing the shared informer factory. | `/api/state` had an empty `pods` array while `kubectl get pods` and the traffic probe showed live backends. |
+| 16 | `k8s/strategies/rolling/deployment.yaml` | 46 | The Rolling Update readiness probe called `/ready`, but the backend serves `/readyz`. | Point the probe at `/readyz`. | Compared the probe path with the backend route; the bad path prevents new replicas becoming Ready. |
+| 17 | `k8s/strategies/blue-green/service.yaml` | 18 | The initial live Service selected green before the blue deployment was live. | Default the selector to `slot: blue`; `make bg-switch` changes it to green. | Blue/Green requires v1 to serve before the switch; checked the Service selector against blue pod labels. |
+| 18 | `k8s/strategies/canary/service.yaml` | 14–15 | The Service selected only `track: stable`, excluding all canary replicas. | Remove the track selector so both stable and canary pods are endpoints. | The canary ratio requires both tracks behind one Service; verified with `kubectl get endpoints`. |
+| 19 | `Makefile` | 135 | `canary-deploy` tried to update a container named `app`, but the canary container is named `canary`. | Use `canary=` in the `kubectl set image` command. | Compared the make command with the container name in `deployment-canary.yaml`; `make canary-deploy TO=v2` then completed. |
 
 ### Grading
 | What | Marks |

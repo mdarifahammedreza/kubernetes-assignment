@@ -1,0 +1,439 @@
+make: Entering directory '/home/tamim/kubernetes-assignment'
+docker build -t color-backend:v1 --build-arg VERSION=v1 --build-arg COLOR=royalblue backend
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.34kB done
+#1 DONE 0.5s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 3.6s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.9s done
+#3 CACHED
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#5 DONE 2.7s
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 DONE 2.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 ...
+
+#9 [build 1/5] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#9 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.8s done
+#9 DONE 0.8s
+
+#7 [internal] load build context
+#7 ...
+
+#8 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.8s done
+#8 DONE 1.0s
+
+#7 [internal] load build context
+#7 transferring context: 109B done
+#7 DONE 0.4s
+
+#10 [build 3/5] COPY go.mod ./
+#10 CACHED
+
+#11 [build 4/5] COPY *.go ./
+#11 CACHED
+
+#12 [build 5/5] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/color-backend .
+#12 CACHED
+
+#13 [build 2/5] WORKDIR /src
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/color-backend /app/color-backend
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:b5203fee904f7b115fcecbb20c03430ecaf4dc317964b9b18d53000fc9bae72f 0.1s done
+#15 exporting config sha256:1432a947f9e7e7c20c8b887f9fa3fa2ea13effb7ce00e17d93edf712c9f4b89e done
+#15 exporting attestation manifest sha256:23d2d91910cfff2a72ca0b950a5e2886c39b71462b72e8d2268389ac974afb38
+#15 exporting attestation manifest sha256:23d2d91910cfff2a72ca0b950a5e2886c39b71462b72e8d2268389ac974afb38 0.2s done
+#15 exporting manifest list sha256:62c60cb801a68ef1e7d803aabf784ff995505033033f3ad3e4129a7e40714886
+#15 exporting manifest list sha256:62c60cb801a68ef1e7d803aabf784ff995505033033f3ad3e4129a7e40714886 0.3s done
+#15 naming to docker.io/library/color-backend:v1
+#15 naming to docker.io/library/color-backend:v1 0.1s done
+#15 unpacking to docker.io/library/color-backend:v1
+#15 unpacking to docker.io/library/color-backend:v1 0.4s done
+#15 DONE 1.7s
+docker build -t color-backend:v2 --build-arg VERSION=v2 --build-arg COLOR=mediumseagreen backend
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.34kB done
+#1 DONE 1.4s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.3s done
+#3 CACHED
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 DONE 2.7s
+
+#5 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#5 DONE 2.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 2B done
+#6 DONE 0.6s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [build 1/5] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#8 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#8 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.8s done
+#8 DONE 0.9s
+
+#9 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#9 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.8s done
+#9 DONE 1.0s
+
+#7 [internal] load build context
+#7 transferring context: 109B done
+#7 DONE 0.1s
+
+#10 [build 2/5] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 5/5] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/color-backend .
+#12 CACHED
+
+#13 [build 4/5] COPY *.go ./
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/color-backend /app/color-backend
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:3ff1d49ff6911e7862cdee84fb26d4a7695cb5b30b78c2d36deeaacad9275a3c 0.1s done
+#15 exporting config sha256:508b326452f4b2535cd95d3456e44021dff72c95c5d0a421e49f1d952bfa07d7 0.1s done
+#15 exporting attestation manifest sha256:ff1e13a942adc71531c7ae107e9aeccf171a02967edc31cf4ca0d61d5ab7b9a0
+#15 exporting attestation manifest sha256:ff1e13a942adc71531c7ae107e9aeccf171a02967edc31cf4ca0d61d5ab7b9a0 0.2s done
+#15 exporting manifest list sha256:6f8195856c481a3b01a42e41409aa273ff1ef5c065a4ff7c3b65df729d82903a
+#15 exporting manifest list sha256:6f8195856c481a3b01a42e41409aa273ff1ef5c065a4ff7c3b65df729d82903a 0.3s done
+#15 naming to docker.io/library/color-backend:v2
+#15 naming to docker.io/library/color-backend:v2 0.1s done
+#15 unpacking to docker.io/library/color-backend:v2
+#15 unpacking to docker.io/library/color-backend:v2 0.4s done
+#15 DONE 1.6s
+docker build -t color-backend:v3 --build-arg VERSION=v3 --build-arg COLOR=darkorange --build-arg ERROR_RATE=0.3 backend
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.34kB done
+#1 DONE 1.9s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.1s done
+#3 CACHED
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 DONE 3.0s
+
+#5 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#5 DONE 3.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 2B done
+#6 DONE 0.7s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [build 1/5] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#8 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#8 ...
+
+#9 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#9 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.8s done
+#9 DONE 0.8s
+
+#8 [build 1/5] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#8 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.8s done
+#8 DONE 0.9s
+
+#7 [internal] load build context
+#7 transferring context: 109B done
+#7 DONE 0.3s
+
+#10 [build 2/5] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 4/5] COPY *.go ./
+#12 CACHED
+
+#13 [build 5/5] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/color-backend .
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/color-backend /app/color-backend
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers done
+#15 exporting manifest sha256:fe4709f4ccd61f81ea9c0211cbbc8db336ac49cb276ba8a03ae6d6e6ceee11e8 0.1s done
+#15 exporting config sha256:39a38bf7a16f34e9b5e6b3d3d19fa72401ea7edbb993385ee27d7ae4307d3f5a 0.1s done
+#15 exporting attestation manifest sha256:925577d1ee2736e1c82f1e797bd800e36a8227813b8d3ccc695007907f3f6cb6
+#15 exporting attestation manifest sha256:925577d1ee2736e1c82f1e797bd800e36a8227813b8d3ccc695007907f3f6cb6 0.3s done
+#15 exporting manifest list sha256:5221d04852d07008c5c618fe7aa26669fec5812c4341a69c1a600ce0a713639f
+#15 exporting manifest list sha256:5221d04852d07008c5c618fe7aa26669fec5812c4341a69c1a600ce0a713639f 0.6s done
+#15 naming to docker.io/library/color-backend:v3
+#15 naming to docker.io/library/color-backend:v3 0.2s done
+#15 unpacking to docker.io/library/color-backend:v3
+#15 unpacking to docker.io/library/color-backend:v3 0.4s done
+#15 DONE 2.0s
+docker build -t color-backend:v4 --build-arg VERSION=v4 --build-arg COLOR=mediumpurple --build-arg NEVER_READY=true backend
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.34kB done
+#1 DONE 1.5s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 3.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.1s done
+#3 DONE 1.6s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#5 DONE 2.3s
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 DONE 2.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.5s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#8 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.9s done
+#8 DONE 1.0s
+
+#9 [build 1/5] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#9 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.9s done
+#9 DONE 1.0s
+
+#7 [internal] load build context
+#7 transferring context: 109B done
+#7 DONE 0.3s
+
+#10 [build 2/5] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 4/5] COPY *.go ./
+#12 CACHED
+
+#13 [build 5/5] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/color-backend .
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/color-backend /app/color-backend
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:a16ef57395cd8076b33474a41293d1f83dd326ed95437ae4db55176115a3ddc8 0.1s done
+#15 exporting config sha256:3c6bd64ce5de1cd8476218bea15327ee1c5053479b50bc10825d29eccbd6ce9c done
+#15 exporting attestation manifest sha256:734ce35a1f71dbd9201a07ac3aca34d9fc775138d1108178193c384e5e91e46c
+#15 exporting attestation manifest sha256:734ce35a1f71dbd9201a07ac3aca34d9fc775138d1108178193c384e5e91e46c 0.2s done
+#15 exporting manifest list sha256:23e37f007f2008c5085b5c9e727bceb8312e52dea23f87e9850283a5033bbbe4 0.1s done
+#15 naming to docker.io/library/color-backend:v4
+#15 naming to docker.io/library/color-backend:v4 done
+#15 unpacking to docker.io/library/color-backend:v4
+#15 unpacking to docker.io/library/color-backend:v4 0.3s done
+#15 DONE 1.2s
+docker build -t color-dashboard:dev -f dashboard/Dockerfile .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.17kB 0.0s done
+#1 DONE 1.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.3s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24-alpine
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#5 DONE 3.1s
+
+#6 [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#6 DONE 3.6s
+
+#4 [internal] load metadata for docker.io/library/node:24-alpine
+#4 DONE 4.3s
+
+#7 [internal] load .dockerignore
+#7 transferring context:
+#7 transferring context: 91B done
+#7 DONE 0.7s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [build 1/6] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#9 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#9 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 1.1s done
+#9 DONE 1.1s
+
+#8 [internal] load build context
+#8 transferring context: 1.70kB done
+#8 DONE 0.2s
+
+#10 [stage-2 1/3] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#10 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 1.2s done
+#10 DONE 1.4s
+
+#11 [web 1/6] FROM docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+#11 resolve docker.io/library/node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c 1.2s done
+#11 DONE 1.4s
+
+#12 [build 2/6] WORKDIR /src
+#12 CACHED
+
+#13 [stage-2 2/3] COPY --from=build /out/dashboard /dashboard
+#13 CACHED
+
+#14 [web 4/6] RUN npm ci
+#14 CACHED
+
+#15 [web 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#15 CACHED
+
+#16 [web 6/6] RUN npm run build
+#16 CACHED
+
+#17 [web 2/6] WORKDIR /web
+#17 CACHED
+
+#18 [build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/dashboard .
+#18 CACHED
+
+#19 [build 5/6] COPY dashboard/ ./
+#19 CACHED
+
+#20 [build 4/6] RUN go mod download
+#20 CACHED
+
+#21 [build 3/6] COPY dashboard/go.mod dashboard/go.sum ./
+#21 CACHED
+
+#22 [web 5/6] COPY frontend/ ./
+#22 CACHED
+
+#23 [stage-2 3/3] COPY --from=web /web/build /static
+#23 CACHED
+
+#24 exporting to image
+#24 exporting layers 0.0s done
+#24 exporting manifest sha256:5bb7ffa2ffc18fc61e7fe87ca63d4ff8ab24a090d805f55eb7baec41b9e8476b 0.1s done
+#24 exporting config sha256:107ba54865fd95918c2e30807237c38b47541efb138b695d4762448d724a7455
+#24 exporting config sha256:107ba54865fd95918c2e30807237c38b47541efb138b695d4762448d724a7455 0.1s done
+#24 exporting attestation manifest sha256:24ba50d4b9f3c676503215a9f675b21c31575698b5bf952a8ba0b5e1463ad68f
+#24 exporting attestation manifest sha256:24ba50d4b9f3c676503215a9f675b21c31575698b5bf952a8ba0b5e1463ad68f 0.4s done
+#24 exporting manifest list sha256:c032a890835417f6a039bd26e0db5964c2757835252194ede5befac6a3e72592
+#24 exporting manifest list sha256:c032a890835417f6a039bd26e0db5964c2757835252194ede5befac6a3e72592 0.5s done
+#24 naming to docker.io/library/color-dashboard:dev
+#24 naming to docker.io/library/color-dashboard:dev 0.2s done
+#24 unpacking to docker.io/library/color-dashboard:dev
+#24 unpacking to docker.io/library/color-dashboard:dev 0.4s done
+#24 DONE 2.1s
+kind load docker-image --name deploy-demo \
+  color-backend:v1 color-backend:v2 color-backend:v3 color-backend:v4 color-dashboard:dev
+Image: "color-backend:v1" with ID "sha256:62c60cb801a68ef1e7d803aabf784ff995505033033f3ad3e4129a7e40714886" not yet present on node "deploy-demo-control-plane", loading...
+Image: "color-backend:v1" with ID "sha256:62c60cb801a68ef1e7d803aabf784ff995505033033f3ad3e4129a7e40714886" not yet present on node "deploy-demo-worker2", loading...
+Image: "color-backend:v1" with ID "sha256:62c60cb801a68ef1e7d803aabf784ff995505033033f3ad3e4129a7e40714886" not yet present on node "deploy-demo-worker", loading...
+Image: "color-backend:v2" with ID "sha256:6f8195856c481a3b01a42e41409aa273ff1ef5c065a4ff7c3b65df729d82903a" not yet present on node "deploy-demo-control-plane", loading...
+Image: "color-backend:v2" with ID "sha256:6f8195856c481a3b01a42e41409aa273ff1ef5c065a4ff7c3b65df729d82903a" not yet present on node "deploy-demo-worker2", loading...
+Image: "color-backend:v2" with ID "sha256:6f8195856c481a3b01a42e41409aa273ff1ef5c065a4ff7c3b65df729d82903a" not yet present on node "deploy-demo-worker", loading...
+Image: "color-backend:v3" with ID "sha256:5221d04852d07008c5c618fe7aa26669fec5812c4341a69c1a600ce0a713639f" not yet present on node "deploy-demo-control-plane", loading...
+Image: "color-backend:v3" with ID "sha256:5221d04852d07008c5c618fe7aa26669fec5812c4341a69c1a600ce0a713639f" not yet present on node "deploy-demo-worker2", loading...
+Image: "color-backend:v3" with ID "sha256:5221d04852d07008c5c618fe7aa26669fec5812c4341a69c1a600ce0a713639f" not yet present on node "deploy-demo-worker", loading...
+Image: "color-backend:v4" with ID "sha256:23e37f007f2008c5085b5c9e727bceb8312e52dea23f87e9850283a5033bbbe4" not yet present on node "deploy-demo-control-plane", loading...
+Image: "color-backend:v4" with ID "sha256:23e37f007f2008c5085b5c9e727bceb8312e52dea23f87e9850283a5033bbbe4" not yet present on node "deploy-demo-worker2", loading...
+Image: "color-backend:v4" with ID "sha256:23e37f007f2008c5085b5c9e727bceb8312e52dea23f87e9850283a5033bbbe4" not yet present on node "deploy-demo-worker", loading...
+Image: "color-dashboard:dev" with ID "sha256:c032a890835417f6a039bd26e0db5964c2757835252194ede5befac6a3e72592" not yet present on node "deploy-demo-control-plane", loading...
+Image: "color-dashboard:dev" with ID "sha256:c032a890835417f6a039bd26e0db5964c2757835252194ede5befac6a3e72592" not yet present on node "deploy-demo-worker2", loading...
+Image: "color-dashboard:dev" with ID "sha256:c032a890835417f6a039bd26e0db5964c2757835252194ede5befac6a3e72592" not yet present on node "deploy-demo-worker", loading...
+kubectl --context kind-deploy-demo -n color-demo apply -f k8s/base/
+namespace/color-demo unchanged
+serviceaccount/color-dashboard unchanged
+role.rbac.authorization.k8s.io/pod-reader unchanged
+rolebinding.rbac.authorization.k8s.io/color-dashboard-reads-pods unchanged
+deployment.apps/color-dashboard unchanged
+service/color-dashboard unchanged
+kubectl --context kind-deploy-demo -n color-demo rollout restart deploy/color-dashboard
+deployment.apps/color-dashboard restarted
+kubectl --context kind-deploy-demo -n color-demo rollout status deploy/color-dashboard --timeout=120s
+Waiting for deployment "color-dashboard" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "color-dashboard" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "color-dashboard" rollout to finish: 1 old replicas are pending termination...
+deployment "color-dashboard" successfully rolled out
+Dashboard ready → http://localhost:30080
+make: Leaving directory '/home/tamim/kubernetes-assignment'

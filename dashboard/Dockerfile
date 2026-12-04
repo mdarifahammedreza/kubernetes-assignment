@@ -23,8 +23,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/dashboa
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/dashboard /dashboard
 # the frontend files the Go server serves
-COPY --from=web /web/dist /static
-ENV STATIC_DIR=/web LISTEN=:8081
+COPY --from=web /web/build /static
+ENV STATIC_DIR=/static LISTEN=:8081
 EXPOSE 8081
 USER nonroot:nonroot
 ENTRYPOINT ["/dashboard"]
